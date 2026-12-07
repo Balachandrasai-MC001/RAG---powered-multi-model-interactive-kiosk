@@ -164,3 +164,48 @@ export function speakFallback(text, ampRef) {
   window.speechSynthesis.speak(u);
   return { stop: () => { window.speechSynthesis.cancel(); end(); }, ended };
 }
+
+/**
+ * Browser speech recognition (Chrome/Edge Web Speech API). Used when the server has no
+ * speech-to-text configured. Returns { stop, cancel, done: Promise<string> }.
+ * done rejects with code "no_speech" | "mic_denied" | "cancelled" | "stt_failed".
+ */
+export function browserRecognitionSupported() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
+export function listenBrowser(ampRef) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR();
+  rec.lang = "en-US";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  let raf = 0, transcript = "", cancelled = false;
+  const loop = (t) => {
+    ampRef.current = 0.25 + 0.25 * Math.abs(Math.sin(t / 250)); // gentle "listening" pulse
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+
+  const done = new Promise((resolve, reject) => {
+    const fail = (code, msg) => reject(Object.assign(new Error(msg), { code }));
+    rec.onresult = (e) => {
+      transcript = Array.from(e.results).map((r) => r[0].transcript).join(" ").trim();
+    };
+    rec.onerror = (e) => {
+      if (e.error === "no-speech") return fail("no_speech", "No speech detected");
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") return fail("mic_denied", "Microphone blocked");
+      if (e.error === "aborted") return;
+      fail("stt_failed", e.error);
+    };
+    rec.onend = () => {
+      cancelAnimationFrame(raf);
+      ampRef.current = 0;
+      if (cancelled) return fail("cancelled", "cancelled");
+      transcript ? resolve(transcript) : fail("no_speech", "No speech detected");
+    };
+  });
+  done.catch(() => {});
+  rec.start();
+  return { stop: () => rec.stop(), cancel: () => { cancelled = true; rec.abort(); }, done };
+}

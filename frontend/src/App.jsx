@@ -3,8 +3,11 @@ import Avatar from "./components/Avatar.jsx";
 import AnswerPanel from "./components/AnswerPanel.jsx";
 import { Chips, Welcome } from "./components/Attract.jsx";
 import { useIdleReset } from "./hooks/useIdleReset.js";
-import { chat, voiceChat } from "./api.js";
-import { playBase64, speakFallback, startRecording, audioContext } from "./audio.js";
+import { chat, health, voiceChat } from "./api.js";
+import {
+  playBase64, speakFallback, startRecording, audioContext,
+  browserRecognitionSupported, listenBrowser,
+} from "./audio.js";
 
 const STATUS_LABEL = {
   idle: "Ready",
@@ -20,6 +23,7 @@ export default function App() {
   const [textOpen, setTextOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [notice, setNotice] = useState("");
+  const [serverStt, setServerStt] = useState(true);
 
   const ampRef = useRef(0);
   const abortRef = useRef(null);
@@ -50,6 +54,7 @@ export default function App() {
   useIdleReset({ active: session, paused: status !== "idle", onIdle: resetToAttract });
 
   useEffect(() => () => stopMedia(), [stopMedia]);
+  useEffect(() => { health().then((h) => h && setServerStt(!!h.stt)); }, []);
 
   const begin = () => {
     runId.current++;
@@ -70,7 +75,7 @@ export default function App() {
   };
 
   // ---- Text flow -------------------------------------------------------
-  const askText = async (question) => {
+  const askText = async (question, mode = "text") => {
     question = question.trim();
     if (!question) return;
     const id = begin();
@@ -79,10 +84,11 @@ export default function App() {
     setStatus("thinking");
     const ctl = (abortRef.current = new AbortController());
     try {
-      const res = await chat(question, ctl.signal);
+      const res = await chat(question, ctl.signal, mode);
       if (runId.current !== id) return;
       setExchange({ question, ...res });
-      setStatus("idle");
+      if (mode === "voice") await speak(res, id);
+      else setStatus("idle");
     } catch (e) {
       if (runId.current !== id) return;
       setExchange(null);
@@ -95,6 +101,7 @@ export default function App() {
   const toggleVoice = async () => {
     if (status === "listening") return recRef.current?.stop();
     audioContext(); // unlock audio inside the user gesture
+    if (!serverStt && browserRecognitionSupported()) return toggleBrowserVoice();
     const id = begin();
     setTextOpen(false);
 
@@ -137,11 +144,36 @@ export default function App() {
       setTextOpen(true);
       setNotice(
         e.code === "stt_failed"
-          ? "I couldn't understand the audio. Please type your question instead."
+          ? "Voice recognition isn't available right now. Please type your question instead."
           : "Something went wrong. Please type your question."
       );
       setStatus("idle");
     }
+  };
+
+  // Server has no STT configured: use the browser's speech recognition, then the normal chat API.
+  const toggleBrowserVoice = async () => {
+    const id = begin();
+    setTextOpen(false);
+    const rec = listenBrowser(ampRef);
+    recRef.current = rec;
+    setStatus("listening");
+    let text;
+    try {
+      text = await rec.done;
+    } catch (e) {
+      if (runId.current !== id || e.code === "cancelled") return;
+      setTextOpen(true);
+      setNotice(
+        e.code === "mic_denied"
+          ? "I can't use the microphone right now. Please type your question instead."
+          : "I didn't catch that. Tap Voice to try again, or type your question."
+      );
+      setStatus("idle");
+      return;
+    }
+    if (runId.current !== id) return;
+    await askText(text, "voice");
   };
 
   const toggleText = () => {

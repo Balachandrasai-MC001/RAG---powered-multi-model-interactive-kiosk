@@ -11,11 +11,19 @@ async function parse(res) {
   throw err;
 }
 
-export async function chat(message, signal) {
+export async function health() {
+  try {
+    return await (await fetch(`${BASE}/health`)).json();
+  } catch {
+    return null;
+  }
+}
+
+export async function chat(message, signal, mode = "text") {
   const res = await fetch(`${BASE}/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message }),
+    body: JSON.stringify({ message, mode }),
     signal,
   });
   return parse(res);

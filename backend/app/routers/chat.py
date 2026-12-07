@@ -8,4 +8,4 @@ router = APIRouter()
 
 @router.post("/chat", response_model=ChatResponse)
 async def chat(req: ChatRequest) -> ChatResponse:
-    return await answer_question(req.message, "text")
+    return await answer_question(req.message, req.mode)

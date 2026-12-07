@@ -40,6 +40,7 @@ class Card(BaseModel):
 
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=500)
+    mode: Literal["text", "voice"] = "text"  # "voice" when transcribed in the browser
 
 
 class ChatResponse(BaseModel):
