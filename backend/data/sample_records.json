@@ -1,0 +1,122 @@
+[
+  {
+    "id": "exam-001",
+    "department": "Examination Cell",
+    "category": "Hall Tickets & Revaluation",
+    "effective_date": "2026-08-01",
+    "expiry_date": "2027-05-31",
+    "office_location": "Admin Block, Ground Floor, Room 104",
+    "office_hours": "Mon-Sat, 9:30 AM - 4:30 PM",
+    "source_document": "Academic Handbook 2026-27, Sec 4.2",
+    "title": "Mid-Semester & End-Semester Revaluation Process",
+    "content": "A student can apply for revaluation of an end-semester answer script within 7 working days of the result announcement. The student submits the revaluation form with a fee of Rs 500 per paper at the Examination Cell, Room 104. Revaluation results are published within 15 working days of the application. Mid-semester papers can be reviewed by the course instructor within 3 working days of the marks being displayed, at no fee."
+  },
+  {
+    "id": "exam-002",
+    "department": "Examination Cell",
+    "category": "Hall Tickets & Revaluation",
+    "effective_date": "2026-08-01",
+    "expiry_date": "2027-05-31",
+    "office_location": "Admin Block, Ground Floor, Room 104",
+    "office_hours": "Mon-Sat, 9:30 AM - 4:30 PM",
+    "source_document": "Academic Handbook 2026-27, Sec 4.1",
+    "title": "Hall Ticket Download and Exam Eligibility",
+    "content": "Hall tickets are available on the student portal 5 days before the first end-semester exam. A student must have at least 75 percent attendance and cleared all fee dues to receive a hall ticket. A student who has a missing or incorrect hall ticket must visit the Examination Cell, Room 104, with the college ID card at least 2 days before the exam."
+  },
+  {
+    "id": "adm-001",
+    "department": "Admissions Office",
+    "category": "Admissions",
+    "effective_date": "2026-11-01",
+    "expiry_date": "2027-07-31",
+    "office_location": "Main Building, First Floor, Room 12",
+    "office_hours": "Mon-Fri, 9:00 AM - 5:00 PM",
+    "source_document": "Admissions Brochure 2027-28, Page 6",
+    "title": "Undergraduate Admission Application Deadline 2027-28",
+    "content": "Applications for undergraduate programmes for the 2027-28 academic year open on 1 February 2027 and close on 30 April 2027. Applicants apply online and then bring the printed application, class 12 marksheet and a photo ID to the Admissions Office, Room 12, for verification. The application fee is Rs 1,000."
+  },
+  {
+    "id": "fee-001",
+    "department": "Accounts Office",
+    "category": "Fees",
+    "effective_date": "2026-08-01",
+    "expiry_date": "2027-07-31",
+    "office_location": "Admin Block, Ground Floor, Room 101",
+    "office_hours": "Mon-Fri, 10:00 AM - 3:30 PM",
+    "source_document": "Fee Circular 2026-27, Sec 2",
+    "title": "Tuition Fee Payment Schedule and Late Fee",
+    "content": "Tuition fees are paid in two instalments each academic year. The first instalment is due on 15 August 2026 and the second instalment is due on 15 January 2027. A late fee of Rs 100 per day applies after the due date, up to a maximum of Rs 2,000. Fees can be paid online through the student portal or by demand draft at the Accounts Office, Room 101."
+  },
+  {
+    "id": "sch-001",
+    "department": "Scholarship Cell",
+    "category": "Scholarships",
+    "effective_date": "2026-08-01",
+    "expiry_date": "2027-03-31",
+    "office_location": "Student Services Block, Room 5",
+    "office_hours": "Mon-Fri, 10:00 AM - 4:00 PM",
+    "source_document": "Scholarship Guidelines 2026-27, Sec 1",
+    "title": "Merit Scholarship Eligibility and Deadline",
+    "content": "The Merit Scholarship covers 50 percent of tuition fees for students who score a CGPA of 9.0 or higher in the previous academic year. Eligible students submit the scholarship form with the previous year's grade card to the Scholarship Cell, Room 5, by 31 January 2027. Results are announced on the notice board and the student portal in the first week of March 2027."
+  },
+  {
+    "id": "trn-001",
+    "department": "Transport Office",
+    "category": "Bus Routes",
+    "effective_date": "2026-07-01",
+    "expiry_date": "2027-06-30",
+    "office_location": "Main Gate Security Cabin",
+    "office_hours": "Mon-Sat, 7:00 AM - 5:00 PM",
+    "source_document": "Transport Notice 2026-27, Route Chart",
+    "title": "College Bus Route 3: City Centre to Campus",
+    "content": "Route 3 starts at City Centre Bus Stand at 7:15 AM and reaches the college main gate at 8:30 AM, stopping at Lake View Junction at 7:40 AM and Railway Station at 7:55 AM. The return bus leaves the college main gate at 4:45 PM. The monthly bus pass for Route 3 costs Rs 1,200 and is issued at the Transport Office."
+  },
+  {
+    "id": "trn-000",
+    "department": "Transport Office",
+    "category": "Bus Routes",
+    "effective_date": "2025-07-01",
+    "expiry_date": "2026-06-30",
+    "office_location": "Main Gate Security Cabin",
+    "office_hours": "Mon-Sat, 7:00 AM - 5:00 PM",
+    "source_document": "Transport Notice 2025-26, Route Chart",
+    "title": "College Bus Route 5: Old Town to Campus (2025-26)",
+    "content": "Route 5 for the 2025-26 year started at Old Town Square at 7:00 AM and reached the college main gate at 8:20 AM. This route chart belongs to the 2025-26 academic year."
+  },
+  {
+    "id": "lib-001",
+    "department": "Central Library",
+    "category": "Office Hours",
+    "effective_date": "2026-08-01",
+    "expiry_date": "2027-07-31",
+    "office_location": "Library Building, Ground Floor",
+    "office_hours": "Mon-Sat, 8:00 AM - 8:00 PM; Sun, 10:00 AM - 4:00 PM",
+    "source_document": "Library Rules 2026-27, Sec 1",
+    "title": "Central Library Timings and Borrowing Limits",
+    "content": "The Central Library is open Monday to Saturday from 8:00 AM to 8:00 PM and on Sunday from 10:00 AM to 4:00 PM. Undergraduate students can borrow up to 3 books for 14 days. A fine of Rs 2 per day per book applies for late returns. Students must show their college ID card at the library counter to borrow books."
+  },
+  {
+    "id": "hos-001",
+    "department": "Hostel Office",
+    "category": "Hostel",
+    "effective_date": "2026-08-01",
+    "expiry_date": "2027-07-31",
+    "office_location": "Hostel Block A, Warden Office",
+    "office_hours": "Mon-Sat, 9:00 AM - 6:00 PM",
+    "source_document": "Hostel Handbook 2026-27, Sec 3",
+    "title": "Hostel Curfew and Visitor Rules",
+    "content": "Hostel gates close at 9:30 PM every day for all residents. Visitors are allowed in the hostel visitor lounge only between 4:00 PM and 6:00 PM on weekends and must register at the Warden Office with a photo ID. Late-entry permission requires a written request approved by the Warden before 6:00 PM on the same day."
+  },
+  {
+    "id": "plc-001",
+    "department": "Training and Placement Cell",
+    "category": "Placements",
+    "effective_date": "2026-08-01",
+    "expiry_date": "2027-04-30",
+    "office_location": "Placement Block, First Floor, Room 201",
+    "office_hours": "Mon-Fri, 9:30 AM - 5:00 PM",
+    "source_document": "Placement Policy 2026-27, Sec 2",
+    "title": "Placement Registration for Final-Year Students",
+    "content": "Final-year students must register with the Training and Placement Cell before 31 December 2026 to be eligible for campus recruitment drives. Registration needs an updated resume, the latest grade card and a passport-size photo, submitted at Room 201. Students with an active backlog are not eligible to sit for placement drives."
+  }
+]
