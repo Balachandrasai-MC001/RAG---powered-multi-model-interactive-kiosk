@@ -30,6 +30,8 @@ npm install
 npm run dev                         # http://localhost:5173
 ```
 
+**Every day after that:** just run `.\start.ps1` from the repo root. It starts Docker Desktop and the database, launches the backend and frontend in two windows, and opens the browser. Close those two windows to stop the kiosk. (`http://localhost:5173` only works while they are running.)
+
 For the real kiosk: `npm run build`, then launch Chrome/Edge with `--kiosk http://localhost:5173` (add `--use-fake-ui-for-media-stream` or pre-grant the mic permission).
 
 ## Non-negotiable behaviours and where they live
